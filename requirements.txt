@@ -1,0 +1,4 @@
+py2neo==2021.2.4
+pyahocorasick==2.1.0
+fastapi>=0.115,<1
+uvicorn[standard]>=0.34,<1

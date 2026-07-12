@@ -3,8 +3,8 @@ self-implement of disease centered Medical graph from zero to full and sever as 
 
 # 项目介绍
 
-知识图谱是目前自然语言处理的一个热门方向，关于较全面的参考资料，可以查看我的ccks2018参会总结(https://github.com/liuhuanyong/CCKS2018Summary )。  
-与知识图谱相关的另一种形态，即事理图谱，本人在这方面也尝试性地积累了一些工作，可参考：(https://github.com/liuhuanyong/ComplexEventExtraction )  
+知识图谱是目前自然语言处理的一个热门方向，关于较全面的参考资料，可以查看我的ccks2018参会总结(https://github.com/liuhuanyong/CCKS2018Summary )。
+与知识图谱相关的另一种形态，即事理图谱，本人在这方面也尝试性地积累了一些工作，可参考：(https://github.com/liuhuanyong/ComplexEventExtraction )
 关于知识图谱概念性的介绍就不在此赘述。目前知识图谱在各个领域全面开花，如教育、医疗、司法、金融等。本项目立足医药领域，以垂直型医药网站为数据来源，以疾病为核心，构建起一个包含7类规模为4.4万的知识实体，11类规模约30万实体关系的知识图谱。
 本项目将包括以下两部分的内容：
 1) 基于垂直网站数据的医药知识图谱构建
@@ -17,8 +17,8 @@ self-implement of disease centered Medical graph from zero to full and sever as 
 ![image](https://github.com/liuhuanyong/QABasedOnMedicalKnowledgeGraph/blob/master/img/chat2.png)
 
 # 项目运行方式
-1、配置要求：要求配置neo4j数据库及相应的python依赖包。neo4j数据库用户名密码记住，并修改相应文件。  
-2、知识图谱数据导入：python build_medicalgraph.py，导入的数据较多，估计需要几个小时。  
+1、配置要求：要求配置neo4j数据库及相应的python依赖包。neo4j数据库用户名密码记住，并修改相应文件。
+2、知识图谱数据导入：python build_medicalgraph.py，导入的数据较多，估计需要几个小时。
 3、启动问答：python chat_graph.py
 
 # 以下介绍详细方案
@@ -27,10 +27,10 @@ self-implement of disease centered Medical graph from zero to full and sever as 
 ![image](https://github.com/liuhuanyong/QABasedOnMedicalKnowledgeGraph/blob/master/img/kg_route.png)
 
 # 1.2 脚本目录
-prepare_data/datasoider.py：网络资讯采集脚本  
-prepare_data/datasoider.py：网络资讯采集脚本  
-prepare_data/max_cut.py：基于词典的最大向前/向后切分脚本  
-build_medicalgraph.py：知识图谱入库脚本    　　
+prepare_data/datasoider.py：网络资讯采集脚本
+prepare_data/datasoider.py：网络资讯采集脚本
+prepare_data/max_cut.py：基于词典的最大向前/向后切分脚本
+build_medicalgraph.py：知识图谱入库脚本
 
 # 1.3 医药领域知识图谱规模
 1.3.1 neo4j图数据库存储规模
@@ -85,9 +85,9 @@ build_medicalgraph.py：知识图谱入库脚本    　　
 ![image](https://github.com/liuhuanyong/QABasedOnMedicalKnowledgeGraph/blob/master/img/qa_route.png)
 
 # 2.2 脚本结构
-question_classifier.py：问句类型分类脚本  
-question_parser.py：问句解析脚本  
-chatbot_graph.py：问答程序脚本  
+question_classifier.py：问句类型分类脚本
+question_parser.py：问句解析脚本
+chatbot_graph.py：问答程序脚本
 
 # 2.3　支持问答类型
 
@@ -186,24 +186,103 @@ chatbot_graph.py：问答程序脚本
         用户:糖尿病
         小勇: 糖尿病,熟悉一下：糖尿病是一种比较常见的内分泌代谢性疾病。该病发病原因主要是由于胰岛素分泌不足，以及胰升高血糖素不适当地分泌过多所引起。多见于40岁以上喜食甜食而肥胖的病人，城市多于农村，常有家族史，故与遗传有关。少数病人与病毒感染和自身免疫反应有关。主要表现为烦渴、多饮、多尿、多食、乏力、消瘦等症状。生命的常见病，伴发高血压、冠心病、高脂血症等，严重时危及生命。
         中医学认为，肝主疏泄，关系人体接收机的升降与调畅，肝气郁滞则气机升降输布紊乱，肝失疏泄则血糖等精微物质不能随清阳之气输布于周身而郁滞于血中，出现高血糖或精微物质的输布紊乱，反见血糖升高，进一步导致血脂、蛋白等其它精微物质紊乱，引起其他合并症，治疗以疏肝调气为主，顺肝条达之性以恢复其生理功能，肝气条达，气机调畅，精微得以输布，糖被利用而血糖自然下降。
-        另外，因糖尿病的发生和饮食有关，饮食控制的好坏直接影响着治疗的效果。再就是配合运动，注意调摄情志，再适当的配合中药治疗会取得良好的治疗效果。 
+        另外，因糖尿病的发生和饮食有关，饮食控制的好坏直接影响着治疗的效果。再就是配合运动，注意调摄情志，再适当的配合中药治疗会取得良好的治疗效果。
         ******************************************************************************************
         用户:全血细胞计数能查出啥来
         小勇: 通常可以通过全血细胞计数检查出来的疾病有成人类风湿性关节炎性巩膜炎；外阴-阴道-牙龈综合征；电击伤；老年收缩期高血压；小儿肝硬化；异常血红蛋白病；痴呆综合征；高血压病伴发的精神障碍；睾丸淋巴瘤；叶酸缺乏所致贫血；眼球内炎；不稳定血红蛋白病；类癌综合征；老年痴呆；急性淋巴管炎；宫颈妊娠；蚕食性角膜溃疡；低增生性急性白血病；交感性眼炎；原发性免疫缺陷病
 
 # 总结
-１、本项目完成了从无到有，以垂直网站为数据来源，构建起以疾病为中心的医疗知识图谱，实体规模4.4万，实体关系规模30万。并基于此，搭建起了一个可以回答18类问题的自动问答小系统,总共耗时3天。其中，数据采集与整理1天，知识图谱构建与入库0.5天，问答系统组件1.5天。总的来说，还是比较快速。      
-2、本项目以业务驱动，构建医疗知识图谱，知识schema设计基于所采集的结构化数据生成(对网页结构化数据进行xpath解析)。    
-3、本项目以neo4j作为存储，并基于传统规则的方式完成了知识问答，并最终以cypher查询语句作为问答搜索sql，支持了问答服务。  
-4、本项目可以快速部署，数据已经放在data/medical.json当中，本项目的数据，如侵犯相关单位权益，请联系我删除。本数据请勿商用，以免引起不必要的纠纷。在本项目中的部署上，可以遵循项目运行步骤，完成数据库搭建，并提供搜索服务。  
-5、本项目还有不足：关于疾病的起因、预防等，实际返回的是一大段文字，这里其实可以引入事件抽取的概念，进一步将原因结构化表示出来。这个可以后面进行尝试。    
+１、本项目完成了从无到有，以垂直网站为数据来源，构建起以疾病为中心的医疗知识图谱，实体规模4.4万，实体关系规模30万。并基于此，搭建起了一个可以回答18类问题的自动问答小系统,总共耗时3天。其中，数据采集与整理1天，知识图谱构建与入库0.5天，问答系统组件1.5天。总的来说，还是比较快速。
+2、本项目以业务驱动，构建医疗知识图谱，知识schema设计基于所采集的结构化数据生成(对网页结构化数据进行xpath解析)。
+3、本项目以neo4j作为存储，并基于传统规则的方式完成了知识问答，并最终以cypher查询语句作为问答搜索sql，支持了问答服务。
+4、本项目可以快速部署，数据已经放在data/medical.json当中，本项目的数据，如侵犯相关单位权益，请联系我删除。本数据请勿商用，以免引起不必要的纠纷。在本项目中的部署上，可以遵循项目运行步骤，完成数据库搭建，并提供搜索服务。
+5、本项目还有不足：关于疾病的起因、预防等，实际返回的是一大段文字，这里其实可以引入事件抽取的概念，进一步将原因结构化表示出来。这个可以后面进行尝试。
 
 If any question about the project or me ,see https://liuhuanyong.github.io/
 
-如有自然语言处理、知识图谱、事理图谱、社会计算、语言资源建设等问题或合作，可联系我：    
-1、我的github项目介绍：https://liuhuanyong.github.io  
-3、about me:刘焕勇，lhy_in_blcu@126.com.       
-4、我的公众号:老刘说NLP,扫码一键关注： 
+如有自然语言处理、知识图谱、事理图谱、社会计算、语言资源建设等问题或合作，可联系我：
+1、我的github项目介绍：https://liuhuanyong.github.io
+3、about me:刘焕勇，lhy_in_blcu@126.com.
+4、我的公众号:老刘说NLP,扫码一键关注：
 
 ![image](https://github.com/liuhuanyong/QABasedOnMedicalKnowledgeGraph/blob/master/img/wechat.jpg)
 
+
+## 本地 Web 演示（当前开发入口）
+
+本项目提供面向医疗业务人员与管理者的本地知识图谱演示：疾病中心图谱、可解释问答和证据路径高亮。页面固定显示“仅用于知识展示，不构成医疗建议”。
+
+### 1. 准备本地配置
+
+~~~powershell
+Copy-Item .env.example .env
+~~~
+
+在 .env 中设置本机 Neo4j 密码。不要提交 .env。
+
+### 2. 启动 Neo4j
+
+~~~powershell
+docker compose up -d neo4j
+docker compose ps
+~~~
+
+首次导入数据仅能对空数据库执行：
+
+~~~powershell
+..venvScriptspython.exe build_medicalgraph.py
+~~~
+
+不要对已有图谱重复导入。停止开发时可用下列命令释放内存，命名卷中的数据会保留：
+
+~~~powershell
+docker compose stop neo4j
+~~~
+
+### 3. 安装并启动 API
+
+~~~powershell
+..venvScriptspython.exe -m pip install -r requirements-dev.txt
+$env:NEO4J_PASSWORD = '<your-local-password>'
+..venvScriptspython.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+~~~
+
+### 4. 安装并启动前端
+
+另开一个 PowerShell：
+
+~~~powershell
+pnpm -C frontend install
+pnpm -C frontend dev
+~~~
+
+打开 http://127.0.0.1:5173。推荐从糖尿病案例开始，或提问“糖尿病有哪些症状？”。
+
+### 5. 验证命令
+
+~~~powershell
+..venvScriptspython.exe -m unittest discover -s tests -v
+..venvScriptspython.exe -m pytest backend/tests -q
+pnpm -C frontend test
+pnpm -C frontend build
+~~~
+
+Neo4j 处于停止状态时，Python 和前端离线测试仍可运行；实际图谱检索、图谱展开和问答联调需要启动 Neo4j。
+### 6. 旧数据卷关系修复
+
+如果旧容器中实体搜索正常，但症状、并发疾病或科室关系为空，说明早期导入可能在最后三个关系阶段中断。使用以下幂等命令补齐关系，不要重新运行完整节点导入：
+
+~~~powershell
+$env:NEO4J_USER = 'neo4j'
+$env:NEO4J_PASSWORD = '<your-local-password>'
+..venvScriptspython.exe scripts
+epair_missing_relationships.py
+~~~
+
+该工具使用参数化 UNWIND 和 MERGE，可安全重跑，不删除或重复创建节点。
+真实浏览器演示验证：
+
+~~~powershell
+$env:NEO4J_PASSWORD = '<your-local-password>'
+pnpm -C frontend e2e
+~~~
