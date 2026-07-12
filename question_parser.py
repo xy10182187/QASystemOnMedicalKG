@@ -94,91 +94,83 @@ class QuestionPaser:
         if not entities:
             return []
 
-        # 查询语句
-        sql = []
-        # 查询疾病的原因
-        if question_type == 'disease_cause':
-            sql = ["MATCH (m:Disease) where m.name = '{0}' return m.name, m.cause".format(i) for i in entities]
+        def query(cypher, entity):
+            return {
+                "cypher": cypher,
+                "parameters": {"entity": entity},
+            }
 
-        # 查询疾病的防御措施
-        elif question_type == 'disease_prevent':
-            sql = ["MATCH (m:Disease) where m.name = '{0}' return m.name, m.prevent".format(i) for i in entities]
+        query_templates = {
+            "disease_cause": (
+                "MATCH (m:Disease) where m.name = $entity return m.name, m.cause",
+            ),
+            "disease_prevent": (
+                "MATCH (m:Disease) where m.name = $entity return m.name, m.prevent",
+            ),
+            "disease_lasttime": (
+                "MATCH (m:Disease) where m.name = $entity return m.name, m.cure_lasttime",
+            ),
+            "disease_cureprob": (
+                "MATCH (m:Disease) where m.name = $entity return m.name, m.cured_prob",
+            ),
+            "disease_cureway": (
+                "MATCH (m:Disease) where m.name = $entity return m.name, m.cure_way",
+            ),
+            "disease_easyget": (
+                "MATCH (m:Disease) where m.name = $entity return m.name, m.easy_get",
+            ),
+            "disease_desc": (
+                "MATCH (m:Disease) where m.name = $entity return m.name, m.desc",
+            ),
+            "disease_symptom": (
+                "MATCH (m:Disease)-[r:has_symptom]->(n:Symptom) where m.name = $entity return m.name, r.name, n.name",
+            ),
+            "symptom_disease": (
+                "MATCH (m:Disease)-[r:has_symptom]->(n:Symptom) where n.name = $entity return m.name, r.name, n.name",
+            ),
+            "disease_acompany": (
+                "MATCH (m:Disease)-[r:acompany_with]->(n:Disease) where m.name = $entity return m.name, r.name, n.name",
+                "MATCH (m:Disease)-[r:acompany_with]->(n:Disease) where n.name = $entity return m.name, r.name, n.name",
+            ),
+            "disease_not_food": (
+                "MATCH (m:Disease)-[r:no_eat]->(n:Food) where m.name = $entity return m.name, r.name, n.name",
+            ),
+            "disease_do_food": (
+                "MATCH (m:Disease)-[r:do_eat]->(n:Food) where m.name = $entity return m.name, r.name, n.name",
+                "MATCH (m:Disease)-[r:recommand_eat]->(n:Food) where m.name = $entity return m.name, r.name, n.name",
+            ),
+            "food_not_disease": (
+                "MATCH (m:Disease)-[r:no_eat]->(n:Food) where n.name = $entity return m.name, r.name, n.name",
+            ),
+            "food_do_disease": (
+                "MATCH (m:Disease)-[r:do_eat]->(n:Food) where n.name = $entity return m.name, r.name, n.name",
+                "MATCH (m:Disease)-[r:recommand_eat]->(n:Food) where n.name = $entity return m.name, r.name, n.name",
+            ),
+            "disease_drug": (
+                "MATCH (m:Disease)-[r:common_drug]->(n:Drug) where m.name = $entity return m.name, r.name, n.name",
+                "MATCH (m:Disease)-[r:recommand_drug]->(n:Drug) where m.name = $entity return m.name, r.name, n.name",
+            ),
+            "drug_disease": (
+                "MATCH (m:Disease)-[r:common_drug]->(n:Drug) where n.name = $entity return m.name, r.name, n.name",
+                "MATCH (m:Disease)-[r:recommand_drug]->(n:Drug) where n.name = $entity return m.name, r.name, n.name",
+            ),
+            "disease_check": (
+                "MATCH (m:Disease)-[r:need_check]->(n:Check) where m.name = $entity return m.name, r.name, n.name",
+            ),
+            "check_disease": (
+                "MATCH (m:Disease)-[r:need_check]->(n:Check) where n.name = $entity return m.name, r.name, n.name",
+            ),
+        }
 
-        # 查询疾病的持续时间
-        elif question_type == 'disease_lasttime':
-            sql = ["MATCH (m:Disease) where m.name = '{0}' return m.name, m.cure_lasttime".format(i) for i in entities]
+        templates = query_templates.get(question_type)
+        if templates is None:
+            return []
 
-        # 查询疾病的治愈概率
-        elif question_type == 'disease_cureprob':
-            sql = ["MATCH (m:Disease) where m.name = '{0}' return m.name, m.cured_prob".format(i) for i in entities]
-
-        # 查询疾病的治疗方式
-        elif question_type == 'disease_cureway':
-            sql = ["MATCH (m:Disease) where m.name = '{0}' return m.name, m.cure_way".format(i) for i in entities]
-
-        # 查询疾病的易发人群
-        elif question_type == 'disease_easyget':
-            sql = ["MATCH (m:Disease) where m.name = '{0}' return m.name, m.easy_get".format(i) for i in entities]
-
-        # 查询疾病的相关介绍
-        elif question_type == 'disease_desc':
-            sql = ["MATCH (m:Disease) where m.name = '{0}' return m.name, m.desc".format(i) for i in entities]
-
-        # 查询疾病有哪些症状
-        elif question_type == 'disease_symptom':
-            sql = ["MATCH (m:Disease)-[r:has_symptom]->(n:Symptom) where m.name = '{0}' return m.name, r.name, n.name".format(i) for i in entities]
-
-        # 查询症状会导致哪些疾病
-        elif question_type == 'symptom_disease':
-            sql = ["MATCH (m:Disease)-[r:has_symptom]->(n:Symptom) where n.name = '{0}' return m.name, r.name, n.name".format(i) for i in entities]
-
-        # 查询疾病的并发症
-        elif question_type == 'disease_acompany':
-            sql1 = ["MATCH (m:Disease)-[r:acompany_with]->(n:Disease) where m.name = '{0}' return m.name, r.name, n.name".format(i) for i in entities]
-            sql2 = ["MATCH (m:Disease)-[r:acompany_with]->(n:Disease) where n.name = '{0}' return m.name, r.name, n.name".format(i) for i in entities]
-            sql = sql1 + sql2
-        # 查询疾病的忌口
-        elif question_type == 'disease_not_food':
-            sql = ["MATCH (m:Disease)-[r:no_eat]->(n:Food) where m.name = '{0}' return m.name, r.name, n.name".format(i) for i in entities]
-
-        # 查询疾病建议吃的东西
-        elif question_type == 'disease_do_food':
-            sql1 = ["MATCH (m:Disease)-[r:do_eat]->(n:Food) where m.name = '{0}' return m.name, r.name, n.name".format(i) for i in entities]
-            sql2 = ["MATCH (m:Disease)-[r:recommand_eat]->(n:Food) where m.name = '{0}' return m.name, r.name, n.name".format(i) for i in entities]
-            sql = sql1 + sql2
-
-        # 已知忌口查疾病
-        elif question_type == 'food_not_disease':
-            sql = ["MATCH (m:Disease)-[r:no_eat]->(n:Food) where n.name = '{0}' return m.name, r.name, n.name".format(i) for i in entities]
-
-        # 已知推荐查疾病
-        elif question_type == 'food_do_disease':
-            sql1 = ["MATCH (m:Disease)-[r:do_eat]->(n:Food) where n.name = '{0}' return m.name, r.name, n.name".format(i) for i in entities]
-            sql2 = ["MATCH (m:Disease)-[r:recommand_eat]->(n:Food) where n.name = '{0}' return m.name, r.name, n.name".format(i) for i in entities]
-            sql = sql1 + sql2
-
-        # 查询疾病常用药品－药品别名记得扩充
-        elif question_type == 'disease_drug':
-            sql1 = ["MATCH (m:Disease)-[r:common_drug]->(n:Drug) where m.name = '{0}' return m.name, r.name, n.name".format(i) for i in entities]
-            sql2 = ["MATCH (m:Disease)-[r:recommand_drug]->(n:Drug) where m.name = '{0}' return m.name, r.name, n.name".format(i) for i in entities]
-            sql = sql1 + sql2
-
-        # 已知药品查询能够治疗的疾病
-        elif question_type == 'drug_disease':
-            sql1 = ["MATCH (m:Disease)-[r:common_drug]->(n:Drug) where n.name = '{0}' return m.name, r.name, n.name".format(i) for i in entities]
-            sql2 = ["MATCH (m:Disease)-[r:recommand_drug]->(n:Drug) where n.name = '{0}' return m.name, r.name, n.name".format(i) for i in entities]
-            sql = sql1 + sql2
-        # 查询疾病应该进行的检查
-        elif question_type == 'disease_check':
-            sql = ["MATCH (m:Disease)-[r:need_check]->(n:Check) where m.name = '{0}' return m.name, r.name, n.name".format(i) for i in entities]
-
-        # 已知检查查询疾病
-        elif question_type == 'check_disease':
-            sql = ["MATCH (m:Disease)-[r:need_check]->(n:Check) where n.name = '{0}' return m.name, r.name, n.name".format(i) for i in entities]
-
-        return sql
-
-
+        return [
+            query(cypher, entity)
+            for cypher in templates
+            for entity in entities
+        ]
 
 if __name__ == '__main__':
     handler = QuestionPaser()

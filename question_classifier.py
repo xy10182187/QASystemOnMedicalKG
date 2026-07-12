@@ -8,6 +8,11 @@ import os
 import ahocorasick
 
 class QuestionClassifier:
+    @staticmethod
+    def load_words(path):
+        with open(path, encoding='utf-8') as word_file:
+            return [line.strip() for line in word_file if line.strip()]
+
     def __init__(self):
         cur_dir = '/'.join(os.path.abspath(__file__).split('/')[:-1])
         #　特征词路径
@@ -20,15 +25,15 @@ class QuestionClassifier:
         self.symptom_path = os.path.join(cur_dir, 'dict/symptom.txt')
         self.deny_path = os.path.join(cur_dir, 'dict/deny.txt')
         # 加载特征词
-        self.disease_wds= [i.strip() for i in open(self.disease_path) if i.strip()]
-        self.department_wds= [i.strip() for i in open(self.department_path) if i.strip()]
-        self.check_wds= [i.strip() for i in open(self.check_path) if i.strip()]
-        self.drug_wds= [i.strip() for i in open(self.drug_path) if i.strip()]
-        self.food_wds= [i.strip() for i in open(self.food_path) if i.strip()]
-        self.producer_wds= [i.strip() for i in open(self.producer_path) if i.strip()]
-        self.symptom_wds= [i.strip() for i in open(self.symptom_path) if i.strip()]
+        self.disease_wds = self.load_words(self.disease_path)
+        self.department_wds = self.load_words(self.department_path)
+        self.check_wds = self.load_words(self.check_path)
+        self.drug_wds = self.load_words(self.drug_path)
+        self.food_wds = self.load_words(self.food_path)
+        self.producer_wds = self.load_words(self.producer_path)
+        self.symptom_wds = self.load_words(self.symptom_path)
         self.region_words = set(self.department_wds + self.disease_wds + self.check_wds + self.drug_wds + self.food_wds + self.producer_wds + self.symptom_wds)
-        self.deny_words = [i.strip() for i in open(self.deny_path) if i.strip()]
+        self.deny_words = self.load_words(self.deny_path)
         # 构造领域actree
         self.region_tree = self.build_actree(list(self.region_words))
         # 构建词典
